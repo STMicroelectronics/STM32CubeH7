@@ -31,14 +31,14 @@ At the command prompt, enter:
 or
   C:\>echotool IP_address /p udp /r 7 /l 7 /n 15 /t 2 /d Testing LwIP UDP echo server
 where:
-    – IP_address is the actual board’s IP address. By default, the following 
-    static IP address is used: 192.168.0.10
-    – /p transport layer protocol used for communication (TCP or UDP)
-    – /r is the actual remote port on the echo server (echo port)
-    - /l is the actual local port for the client (echo port)
-    – /n is the number of echo requests (for application, 15)
-    – /t is the connection timeout in seconds (for application, 2)
-    – /d is the message to be sent for echo 
+     - IP_address is the actual board's IP address. By default, the following 
+       static IP address is used: 192.168.0.10
+     - /p transport layer protocol used for communication (TCP or UDP)
+     - /r is the actual remote port on the echo server (echo port)
+     - /l is the actual local port for the client (echo port)
+     - /n is the number of echo requests (for application, 15)
+     - /t is the connection timeout in seconds (for application, 2)
+     - /d is the message to be sent for echo 
 
 If the LCD is used (#define USE_LCD in main.h), log messages will be displayed 
 to inform user about ethernet cable status and the IP address value, else this 
@@ -71,29 +71,33 @@ The APB clock dividers for D1 Domain APB3 peripherals, D2 Domain APB1 and APB2 p
 For more details about this application, refer to UM1713 "STM32Cube interfacing with LwIP and applications"
 
 
-@Note  The internal DMA of the Ethernet peripheral can't access the DTCM memory (@0x20000000)
-       of the STM32H7, All data accessible by the Ethernet DMA must be located in the D1 or D2 SRAM.
-       For more details please refer to "ethernetif.c" file.
-       
-@Note  In this application the D1 SRAM (@ 0x24000000) is used as system RAM, so the Ethernet DMA
-       will be able to access buffers created dynamically by the LwIP stack.
+@Note  The internal DMA of the Ethernet peripheral can't access the DTCM memory (@0x20000000) of the STM32H7.
+       All data accessed by the Ethernet DMA must be located in the D1 or D2 SRAM.
+       Data allocated on the stack stored in DTCM memory can't be used for Ethernet transfers.
+       To allocate packet memory to be used by LwIP and Ethernet, use LwIP's
+       pbuf_alloc(PBUF_RAW, length, PBUF_RAM).
+       With PBUF_RAM, LwIP will allocate memory from its own heap which is
+       configured by the application to be in D1 or D2 RAM.
+       See this application's "lwipopts.h" #defines LWIP_RAM_HEAP_POINTER, MEM_SIZE.
+       See also "ethernetif.c" file.
+
 
 @Note If the  application is using the DTCM/ITCM memories (@0x20000000/ 0x0000000: not cacheable and only accessible
-      by the Cortex M7 and the  MDMA), no need for cache maintenance when the Cortex M7 and the MDMA access these RAMs.
-      If the application needs to use DMA(or other masters) based access or requires more RAM, then  the user has to:
-              - Use a non TCM SRAM. (example : D1 AXI-SRAM @ 0x24000000)
-              - Add a cache maintenance mechanism to ensure the cache coherence between CPU and other masters(DMAs,DMA2D,LTDC,MDMA).
-              - The addresses and the size of cacheable buffers (shared between CPU and other masters)
-                must be	properly defined to be aligned to L1-CACHE line size (32 bytes). 
- 
+      by the Cortex M7 and the MDMA), no need for cache maintenance when the Cortex M7 and the MDMA access these RAMs.
+      If the application needs to use DMA(or other masters) based access or requires more RAM, then   the user has to:
+      - Use a non TCM SRAM. (example : D1 AXI-SRAM @ 0x24000000)
+      - Add a cache maintenance mechanism to ensure the cache coherence between CPU and other masters(DMAs,DMA2D,LTDC,MDMA).
+      - The addresses and the size of cacheable buffers (shared between CPU and other masters)
+        must be properly defined to be aligned to L1-CACHE line size (32 bytes). 
+
 @Note It is recommended to enable the cache and maintain its coherence.
       Depending on the use case it is also possible to configure the cache attributes using the MPU.
-      Please refer to the AN4838 "Managing memory protection unit (MPU) in STM32 MCUs"
-      Please refer to the AN4839 "Level 1 cache on STM32F7 Series"
+            Please refer to the AN4838 "Managing memory protection unit (MPU) in STM32 MCUs"
+            Please refer to the AN4839 "Level 1 cache on STM32F7 Series"
 
 @par Keywords
 
-Connectivity, LwIP, Ethernet, Echo Server, Netconn, TCP/IP, RTOS, DHCP	
+Connectivity, LwIP, Ethernet, Echo Server, Netconn, TCP/IP, RTOS, DHCP
 
 @par Directory contents
 
@@ -121,7 +125,7 @@ Connectivity, LwIP, Ethernet, Echo Server, Netconn, TCP/IP, RTOS, DHCP
     
   - This application has been tested with the following environments:
      - STM32H743I-EVAL board
-     - echotool: (http://bansky.net/echotool/) is used as echo client that sends
+     - [echotool](https://github.com/PavelBansky/EchoTool) is used as echo client that sends
        data to the server and checking whether they came back 
      - DHCP server:  PC utility TFTPD32 (http://tftpd32.jounin.net/) is used as a DHCP server    
       
@@ -133,10 +137,10 @@ Connectivity, LwIP, Ethernet, Echo Server, Netconn, TCP/IP, RTOS, DHCP
     - PC must share the same LAN network configuration with the eval board
 
 
-@par How to use it ? 
+@par How to use it ?
 
-In order to make the program work, you must do the following :
- - Open your preferred toolchain 
+To run the program, please follow these steps:
+ - Open your preferred toolchain
  - Rebuild all files and load your image into target memory
  - Run the application
 

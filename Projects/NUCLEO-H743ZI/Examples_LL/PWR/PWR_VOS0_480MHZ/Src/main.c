@@ -234,7 +234,12 @@ static void SystemClock_Config(void)
 #endif /* (USE_VOS0_480MHZ_OVERCLOCK == 1) */
 
   /* Set FLASH latency */
+#if (USE_VOS0_480MHZ_OVERCLOCK == 1)
   LL_FLASH_SetLatency(LL_FLASH_LATENCY_4);
+#else
+  LL_FLASH_SetLatency(LL_FLASH_LATENCY_2);
+#endif /* (USE_VOS0_480MHZ_OVERCLOCK == 1) */
+
   /* Set Sys & AHB & APB1 & APB2 & APB4  prescaler */
   LL_RCC_SetSysPrescaler(LL_RCC_SYSCLK_DIV_1);
   LL_RCC_SetAHBPrescaler(LL_RCC_AHB_DIV_2);
@@ -318,7 +323,7 @@ static void SystemClock_Config_480MHz(void)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */

@@ -188,7 +188,7 @@ static void EXTI0_IRQHandler_Config(void)
   GPIO_InitStructure.Pin = GPIO_PIN_0;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-  /* the example doesn’t need to enable and set EXTI 0 NVIC Interrupt as the EXTI0
+  /* the example doesnâ€™t need to enable and set EXTI 0 NVIC Interrupt as the EXTI0
   event signal is used to trigger the DMAMUX only and not the CPU
   */
 }
@@ -230,7 +230,7 @@ static void Error_Handler(void)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -280,7 +280,7 @@ static void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
   RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
-  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4);
+  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
   if(ret != HAL_OK)
   {
     while(1) { ; }

@@ -155,11 +155,11 @@ int main(void)
     {
       mdma_Destination_address = (uint32_t)(LCD_FRAME_BUFFER + lcd_image_position + ((IMAGE_WIDTH - 1) * RGB565_BYTES_PER_PIXEL));
     }
-    else if(config == 3) /* copy the source image to the LCD frame buffer at the center position with 180° rotation effect */
+    else if(config == 3) /* copy the source image to the LCD frame buffer at the center position with 180Â° rotation effect */
     {
       mdma_Destination_address = (uint32_t)(LCD_FRAME_BUFFER + lcd_image_position + (((IMAGE_WIDTH - 1) + ( LCD_X_Size * (IMAGE_HEIGHT - 1))) * RGB565_BYTES_PER_PIXEL));
     }     
-    else /*config == 4 , copy the source image to the LCD frame buffer at the center position with 180° rotation and mirror effect */
+    else /*config == 4 , copy the source image to the LCD frame buffer at the center position with 180Â° rotation and mirror effect */
     {
       mdma_Destination_address = (uint32_t)(LCD_FRAME_BUFFER + lcd_image_position + ((( LCD_X_Size * (IMAGE_HEIGHT - 1))) * RGB565_BYTES_PER_PIXEL)) ;
     }     
@@ -327,7 +327,7 @@ static void MDMA_Config(uint32_t Config)
   }
   else if(Config == 3)
   {
-    /* Config to copy the source image to the LCD frame buffer at the center position with 180° rotation effect 
+    /* Config to copy the source image to the LCD frame buffer at the center position with 180Â° rotation effect 
        Each block corresponds to a line of the source/destination image.
       The number of blocks corresponds to the number of lines of the image 
     */
@@ -363,7 +363,7 @@ static void MDMA_Config(uint32_t Config)
   else if(Config == 4)
   {
     /* 
-      Config copy the source image to the LCD frame buffer at the center position with 180° rotation and mirror effect
+      Config copy the source image to the LCD frame buffer at the center position with 180Â° rotation and mirror effect
       Each block corresponds to a line of the source/destination image.
       The number of blocks corresponds to the number of lines of the image 
     */
@@ -585,7 +585,7 @@ static void LCD_Config(void)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -636,7 +636,7 @@ static void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2; 
   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2; 
   RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2; 
-  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4);
+  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
   if(ret != HAL_OK)
   {
     Error_Handler();

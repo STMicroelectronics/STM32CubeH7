@@ -151,7 +151,7 @@ int main(void)
   
   /* 
   Config copy the source image to the LCD frame buffer at the center position 
-  with 180° rotation and mirror effect.
+  with 180Â° rotation and mirror effect.
   Each block corresponds to a line of the source/destination image.
   The number of blocks corresponds to the number of lines of the image.
 
@@ -159,7 +159,7 @@ int main(void)
   is set to Repeat block mode. As consequence each DMA2D transfer complete event
   (DMA2D has end copying an image to the Top-center of the LCD frame buffer ), 
   the MDMA will start a repeat block transfer which correspond of copying the DMA2D 
-  image with 180° and rotation effect to the bottom-center of the LCD frame buffer. 
+  image with 180Â° and rotation effect to the bottom-center of the LCD frame buffer. 
   */  
   MDMA_Config();
   
@@ -235,7 +235,7 @@ static void MDMA_Config(void)
   /*##-3- Configure the MDMA for block transfer in HW request mode ############*/  
   /* 
   Config the MDMA to copy the source image to the LCD frame buffer at the center 
-  position with 180° rotation and mirror effect.
+  position with 180Â° rotation and mirror effect.
   Each block corresponds to a line of the source/destination image.
   The number of blocks corresponds to the number of lines of the image.
   
@@ -243,7 +243,7 @@ static void MDMA_Config(void)
   is set to Repeat block mode. As consequence each DMA2D transfer complete event
   (DMA2D has end copying an image to the Top-center of the LCD frame buffer ), 
   the MDMA will start a repeat block transfer which correspond of copying the DMA2D 
-  image with 180° and rotation effect to the bottom-center of the LCD frame buffer.
+  image with 180Â° and rotation effect to the bottom-center of the LCD frame buffer.
   */
   
   MDMA_Handle.Init.Request              = MDMA_REQUEST_DMA2D_TC;
@@ -413,7 +413,7 @@ static void DMA2D_Config(uint16_t xSize)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -464,7 +464,7 @@ static void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2; 
   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2; 
   RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2; 
-  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4);
+  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
   if(ret != HAL_OK)
   {
     Error_Handler();

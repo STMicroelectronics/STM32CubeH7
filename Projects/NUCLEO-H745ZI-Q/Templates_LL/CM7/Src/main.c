@@ -117,7 +117,7 @@ int main(void)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -136,7 +136,7 @@ static void SystemClock_Config(void)
   }
 
   /* Set FLASH latency */
-  LL_FLASH_SetLatency(LL_FLASH_LATENCY_4);
+  LL_FLASH_SetLatency(LL_FLASH_LATENCY_2);
 
   /* Main PLL configuration and activation */
   LL_RCC_PLL_SetSource(LL_RCC_PLLSOURCE_HSE);

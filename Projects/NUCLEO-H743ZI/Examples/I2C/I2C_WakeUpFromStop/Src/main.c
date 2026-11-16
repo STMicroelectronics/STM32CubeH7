@@ -144,7 +144,7 @@ int main(void)
 
     /*##-3- Wait for the end of the transfer #################################*/  
     /*  Before starting a new communication transfer, you need to check the current   
-        state of the peripheral; if it’s busy you need to wait for the end of current
+        state of the peripheral; if itâ€™s busy you need to wait for the end of current
         transfer before starting a new one.
         For simplicity reasons, this example is just waiting till the end of the 
         transfer, but application may perform other tasks while transfer operation
@@ -182,7 +182,7 @@ int main(void)
 
     /*##-5- Wait for the end of the transfer #################################*/  
     /*  Before starting a new communication transfer, you need to check the current   
-        state of the peripheral; if it’s busy you need to wait for the end of current
+        state of the peripheral; if itâ€™s busy you need to wait for the end of current
         transfer before starting a new one.
         For simplicity reasons, this example is just waiting till the end of the 
         transfer, but application may perform other tasks while transfer operation
@@ -219,7 +219,7 @@ int main(void)
 
   /*##-4- Wait for the end of the transfer ###################################*/
   /*  Before starting a new communication transfer, you need to check the current
-      state of the peripheral; if it’s busy you need to wait for the end of current
+      state of the peripheral; if itâ€™s busy you need to wait for the end of current
       transfer before starting a new one.
       For simplicity reasons, this example is just waiting till the end of the
       transfer, but application may perform other tasks while transfer operation
@@ -247,7 +247,7 @@ int main(void)
 
   /*##-6- Wait for the end of the transfer ###################################*/
   /*  Before starting a new communication transfer, you need to check the current
-      state of the peripheral; if it’s busy you need to wait for the end of current
+      state of the peripheral; if itâ€™s busy you need to wait for the end of current
       transfer before starting a new one.
       For simplicity reasons, this example is just waiting till the end of the
       transfer, but application may perform other tasks while transfer operation
@@ -287,7 +287,7 @@ int main(void)
   *            PLL_Q                          = 4
   *            PLL_R                          = 2
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -338,7 +338,7 @@ static void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2; 
   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2; 
   RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2; 
-  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4);
+  ret = HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
   if(ret != HAL_OK)
   {
     Error_Handler();

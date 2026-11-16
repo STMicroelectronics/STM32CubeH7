@@ -33,6 +33,10 @@
 #define WEBSERVER_THREAD_PRIO    ( osPriorityAboveNormal )
 
 /* Private macro -------------------------------------------------------------*/
+/* str must be a string literal; sizeof(str) - 1 excludes the null terminator */
+#define HTTP_REQ_MATCH(buf, buflen, str) \
+  (((buflen) >= (sizeof(str) - 1U)) && (memcmp((buf), (str), sizeof(str) - 1U) == 0))
+
 /* Private variables ---------------------------------------------------------*/
 u32_t nPageHits = 0;
 
@@ -169,35 +173,35 @@ static void http_server_serve(struct netconn *conn)
 
       /* Is this an HTTP GET command? (only check the first 5 chars, since
       there are other formats for GET, and we're keeping it very simple )*/
-      if ((buflen >=5) && (strncmp(buf, "GET /", 5) == 0))
+      if (HTTP_REQ_MATCH(buf, buflen, "GET /"))
       {
         /* Check if request to get ST.gif */
-        if (strncmp((char const *)buf,"GET /STM32H7xx_files/ST.gif",27)==0)
+        if (HTTP_REQ_MATCH(buf, buflen, "GET /STM32H7xx_files/ST.gif "))
         {
           fs_open(&file, "/STM32H7xx_files/ST.gif");
           netconn_write(conn, (const unsigned char*)(file.data), (size_t)file.len, NETCONN_NOCOPY);
           fs_close(&file);
         }
         /* Check if request to get stm32.jpg */
-        else if (strncmp((char const *)buf,"GET /STM32H7xx_files/stm32.jpg",30)==0)
+        else if (HTTP_REQ_MATCH(buf, buflen, "GET /STM32H7xx_files/stm32.jpg "))
         {
           fs_open(&file, "/STM32H7xx_files/stm32.jpg");
           netconn_write(conn, (const unsigned char*)(file.data), (size_t)file.len, NETCONN_NOCOPY);
           fs_close(&file);
         }
-        else if (strncmp((char const *)buf,"GET /STM32H7xx_files/logo.jpg", 29) == 0)
+        else if (HTTP_REQ_MATCH(buf, buflen, "GET /STM32H7xx_files/logo.jpg "))
         {
           /* Check if request to get ST logo.jpg */
           fs_open(&file, "/STM32H7xx_files/logo.jpg");
           netconn_write(conn, (const unsigned char*)(file.data), (size_t)file.len, NETCONN_NOCOPY);
           fs_close(&file);
         }
-        else if(strncmp(buf, "GET /STM32H7xxTASKS.html", 24) == 0)
+        else if (HTTP_REQ_MATCH(buf, buflen, "GET /STM32H7xxTASKS.html "))
         {
            /* Load dynamic page */
            DynWebPage(conn);
         }
-        else if((strncmp(buf, "GET /STM32H7xx.html", 19) == 0)||(strncmp(buf, "GET / ", 6) == 0))
+        else if (HTTP_REQ_MATCH(buf, buflen, "GET /STM32H7xx.html ") || HTTP_REQ_MATCH(buf, buflen, "GET / "))
         {
           /* Load STM32H7xx page */
           fs_open(&file, "/STM32H7xx.html");

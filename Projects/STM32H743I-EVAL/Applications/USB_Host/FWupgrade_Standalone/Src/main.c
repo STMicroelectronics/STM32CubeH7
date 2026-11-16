@@ -196,7 +196,7 @@ static void USBH_UserProcess(USBH_HandleTypeDef *phost, uint8_t id)
   *            PLL3_Q                         = 7
   *            PLL3_R                         = 16
   *            VDD(V)                         = 3.3
-  *            Flash Latency(WS)              = 4
+  *            Flash Latency(WS)              = 2
   * @param  None
   * @retval None
   */
@@ -257,7 +257,7 @@ void SystemClock_Config(void)
   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
   RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
-  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4);
+  HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_2);
 
   /* Activate CSI clock is mandatory for I/O Compensation Cell */
   __HAL_RCC_CSI_ENABLE() ;

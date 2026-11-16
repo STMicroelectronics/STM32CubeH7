@@ -116,7 +116,7 @@ Connectivity, LwIP, Ethernet, TCP/IP, DHCP, TCP echo client
 
   - This application has been tested with the following environments:
      - STM32H743I-EVAL board
-     - echotool: (http://bansky.net/echotool/) is used as echo server that sends
+     - [echotool](https://github.com/PavelBansky/EchoTool) is used as echo server that sends
        back every incoming data.
      - DHCP server:  PC utility TFTPD32 (http://tftpd32.jounin.net/) is used as a DHCP server
 

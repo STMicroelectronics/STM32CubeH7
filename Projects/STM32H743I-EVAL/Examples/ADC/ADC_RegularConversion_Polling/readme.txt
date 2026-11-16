@@ -36,9 +36,9 @@ affected to the uhADCxConvertedValue variable.
 Note that the test carries out only one conversion. To trigger another conversion, the user
 needs to reset then restart the example execution. 
 
-In this example, the system clock is 400MHz, AHB = 200MHz and ADC clock = AHB/4. 
-Since ADC1 clock is 50 MHz and sampling time is set to 8.5 cycles, the conversion 
-time to 16bit data is 16.5 cycles so the total conversion time is (16.5+8.5)/50 = 0.5us(2.0Msps).
+In this example, the system clock is 400MHz, AHB = 200MHz and ADC clock = 32MHz. 
+Since ADC1 clock is 32 MHz and sampling time is set to 8.5 cycles, the conversion 
+time to 16bit data is 16.5 cycles so the total conversion time is (8.5+8.5)/32 = 0.53us(1.88Msps).
 
 
 User can vary the ADC_CHANNEL_0 voltage using the Eval Board potentiometer (RV1) connected to PA.0_c.
@@ -60,17 +60,17 @@ STM32 board LED can be used to monitor the conversion:
 
 
 @Note If the  application is using the DTCM/ITCM memories (@0x20000000/ 0x0000000: not cacheable and only accessible
-      by the Cortex M7 and the  MDMA), no need for cache maintenance when the Cortex M7 and the MDMA access these RAMs.
-      If the application needs to use DMA(or other masters) based access or requires more RAM, then  the user has to:
-              - Use a non TCM SRAM. (example : D1 AXI-SRAM @ 0x24000000)
-              - Add a cache maintenance mechanism to ensure the cache coherence between CPU and other masters(DMAs,DMA2D,LTDC,MDMA).
-              - The addresses and the size of cacheable buffers (shared between CPU and other masters)
-                must be	properly defined to be aligned to L1-CACHE line size (32 bytes). 
- 
+      by the Cortex M7 and the Â MDMA), no need for cache maintenance when the Cortex M7 and the MDMA access these RAMs.
+Â Â Â Â Â  If the application needs to use DMA(or other masters) based access or requires more RAM, then Â the user has to:
+Â Â Â Â Â Â Â Â Â Â Â  Â  - Use a non TCM SRAM. (example : D1 AXI-SRAM @ 0x24000000)
+Â Â Â Â Â Â Â Â Â Â Â  Â  - Add a cache maintenance mechanism to ensure the cache coherence between CPU and other masters(DMAs,DMA2D,LTDC,MDMA).
+Â Â Â Â Â Â Â        - The addresses and the size of cacheable buffers (shared between CPU and other masters)
+                must be	properlyÂ defined to be aligned to L1-CACHE line size (32 bytes). 
+Â 
 @Note It is recommended to enable the cache and maintain its coherence.
       Depending on the use case it is also possible to configure the cache attributes using the MPU.
-      Please refer to the AN4838 "Managing memory protection unit (MPU) in STM32 MCUs"
-      Please refer to the AN4839 "Level 1 cache on STM32F7 Series"
+Â Â Â Â Â Â Please refer to the AN4838 "Managing memory protection unit (MPU) in STM32 MCUs"
+Â Â Â Â Â Â Please refer to the AN4839 "Level 1 cache on STM32F7 Series"
 
 @par Keywords
 
